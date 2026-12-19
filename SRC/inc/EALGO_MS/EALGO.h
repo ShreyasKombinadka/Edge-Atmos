@@ -10,6 +10,8 @@ typedef struct
 
     uint32_t LOG_START;
     uint32_t LOG_END;
+
+    uint32_t LAST_LADDR;
 } EALGO;
 
 void ealgo_logset(uint32_t LOG_START, uint32_t LOG_END);    // Log location set
