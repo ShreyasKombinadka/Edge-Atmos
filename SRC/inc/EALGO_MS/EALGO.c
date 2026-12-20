@@ -24,36 +24,34 @@ void ealgo_boot()
     uint8_t flag_log = 0;
     while (1)
     {
-        w25q32_read(addr_temp, &flag_log, 8);
-        if () // Flag present
+        w25q32_read(addr_temp, &flag_log, 8); // Read mem location
+        if ()                                 // Flag present
         {
-            w25q32_read((addr_temp + 8), &flag_log, 8); // Check next location
+            w25q32_read((addr_temp + 8), &flag_log, 8); // Read next location
             if ()                                       // Flag absent
             {
                 ealgo.LAST_LADDR = addr_temp; // Save the last log addr
                 break;                        // Go out of the loop
             }
-            else
-                () // Flag present
-                {
-                    addr1 = ();        // Binary search update for addr1
-                    addr_temp = addr1; // Next location to check
-                }
+            else // Flag present
+            {
+                addr1 = ();        // Binary search update for addr1
+                addr_temp = addr1; // Read location to check
+            }
         }
         else // Flag absent
         {
-            w25q32_read((addr_temp - 8), &flag_log, 8); // Check previous location
+            w25q32_read((addr_temp - 8), &flag_log, 8); // Read previous location
             if ()                                       // Flag present
             {
                 ealgo.LAST_LADDR = addr_temp; // Save the last log addr
                 break;                        // Go out of the loop
             }
-            else
-                () // Flag present
-                {
-                    addr2 = ();        // Binary search update for addr2
-                    addr_temp = addr2; // Next location to check
-                }
+            else // Flag present
+            {
+                addr2 = ();        // Binary search update for addr2
+                addr_temp = addr2; // Read location to check
+            }
         }
     }
 }
